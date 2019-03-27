@@ -23,6 +23,11 @@ General functions
 Voltage sensing
 ===============
 
+RoverWing has a built in voltage sensing circuit, which  measures the supply voltage. You can access the measurement results  using the function below. Measurements are accurate to about 2% (this is determined by the resistors used in the circuit). 
+
+In addition, 
+
+
 
 Motors and Servos - Basic Usage
 ===============================
