@@ -3,9 +3,8 @@
 General functions
 =================
 boolean rovername.begin():
-    Initializes the RoverWing 
-
-    **Return value:** True if RoverWing was successfully initialized, false otherwise.
+    |Initializes the RoverWing 
+    |**Return value:** True if RoverWing was successfully initialized, false otherwise.
     
 
 Voltage sensing
