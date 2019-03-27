@@ -1,1 +1,37 @@
-Installation 
+Hardware
+========
+This guide assumes that you have a Feather board plugged into the RoverWing, and have powered the RoverWing using a 7-12 V power supply as described in ?? (note that RoverWing can not be powered through the USB port). It also assumes that you have connected all peripherals you intend to use (motors, servos, sonars,...) to RoverWing board.
+
+To upload your programs, connect the Feather board to your computer by a USB cable. 
+
+.. warning:: Do not use the USB port on the RoverWing to upload your program. 
+   This port should only be used for updating the firmware on the RoverWing.
+   
+Library Installation 
+====================
+To use RoverWing, you need Arduino IDE (version 1.6.2 or later) with the support package for your Feather board; please see your Feather  board documentation for instructions on installing the hardware support package. 
+
+Finally, you will need to install the RoverWing library. To do that, please download the library as a zip 
+file by clicking on green "Clone or download" button in the top right corner of RoverWing library github repository at http://github.com/roverwing/RoverWingLibrary/ and choose "Download ZIP". After downloading, start Arduino IDE and select in the menu "Sketch->Include Library->Add .ZIP Library". 
+
+After installation, restart Arduino IDE and verify that library was successfully installed opening in the main menu "File->Examples"; scroll all the  way down to section "Examples from custom libraries" and you should see  "RoverWing" there. 
+
+Basic Usage
+===========
+The code below shows basic usage of RoverWing library::
+  
+  #include <Wire.h>
+  #include <RoverWing.h>
+
+  Rover myRover; //this is the name of the rover!
+  
+  void setup(){
+    Wire.begin();
+    Wire.setClock(400000); //use fast mode (400 kHz)
+    delay(500); //wait for 0.5 second, so that roverwing initializes
+    myRover.begin();
+  }
+
+
+
+
