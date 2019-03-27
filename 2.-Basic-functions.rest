@@ -55,8 +55,22 @@ void setAllServo(float* pos):
 
 Motors and Encoders - Basic Usage
 ===============================
-Encoders
-========
+RoverWing provides connections for two brushed DC motors. In this section, we describe basic functions for controlling the motors; more advanced operations, using closed loop control based on  encoders and IMU, is described in ???
+
+RoverWing provides a data type for motor names, `motor_t`. It allows just two  different values, `MOTOR1` and . `MOTOR2`. 
+
+void setMotorPwr(motor_t m, float pwr):
+    Sets the power sent to a motor. `m` should be either `MOTOR1` or `MOTOR2`, and `pwr` should be between -1.0 (full power backwards) and 1.0 (full power forwards).  Setting power to 0 stops the motor (brake). 
+
+void setAllMotorPwr(float pwr1, float pwr2):
+    Sets power of both motors in a single operation. `pwr1`, `pwr2` should be between -1.0 and 1.0; they determine the power sent to MOTOR1 and MOTOR2 respectively.
+
+    This function checks that the inputs are between -1.0 and 1.0; if they are not, it automatically rescales both values to make sure they are within range while keeping their ratio. For example, calling `setAllMotors(2.0,1.0)` has the same effect as `setAllMotors(1.0,0.5)`.  
+
+void stopMotors():
+    Stop both motors. 
+
+
 
 Analog sensors
 ==============
