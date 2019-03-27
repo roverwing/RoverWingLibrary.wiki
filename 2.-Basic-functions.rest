@@ -1,6 +1,6 @@
 General functions
 =================
-rovername.begin():
+void rovername.begin():
     Function
 
     :param my_arg: The first of my arguments.
