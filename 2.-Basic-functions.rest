@@ -1,6 +1,10 @@
 General functions
 =================
+.. function:: foo(x)
+              foo(y, z)
+   :bar: no
 
+   Return a line of text input from the user.
 Voltage sensing
 ===============
 
