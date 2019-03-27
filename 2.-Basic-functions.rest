@@ -4,23 +4,17 @@ We use *rovername* as placeholder for the object of class `Rover`; replace `rove
 
 General functions
 =================
-*boolean rovername.begin()*
+boolean rovername.begin():
+    Initializes the RoverWing. Returns `true` if RoverWing was successfully initialized, `false` otherwise.
     
-  Initializes the RoverWing 
-
-  **Return value:** True if RoverWing was successfully initialized, false otherwise.
-    
-*uint8_t rovername.fwVersionMajor*
-
+uint8_t rovername.fwVersionMajor:
    Firmware major version. Note that it is a class member, not a function, so do not use parentheses
 
-*uint8_t rovername.fwVersionMinor*
-   
+uint8_t rovername.fwVersionMinor:
     Firmware minor version.
 
-*String rovername.fwVersion()* 
-  
-    Firmware version (major.minor) as a string, e.g. 1.27
+String rovername.fwVersion():
+    Returns firmware version (major.minor) as a string, e.g. \"1.27\"
 
 Voltage sensing
 ===============
