@@ -26,22 +26,35 @@ In addition, the built-in NeoPixel LED, which normally blinks green to indicate 
 float getVoltage():
   Returns the RoverWing supply voltage, in volts. 
 
-*void setLowVoltage(float v)*
-
+void setLowVoltage(float v):
    Sets the low voltage threshold: when the supply voltage drops below this value, the built-in NeoPixel LED blinks yellow. 
 
 
-Motors and Servos - Basic Usage
+Servos
+======
+RoverWing provides connection for up to four servos, using standard PWM pulse signal. By default, RoverWing uses pulses of duration 1000us-2000us for controlling the servos; if you are using servos with a different range, you can change it using `setServoRange` command. 
+
+RoverWing provides a data type for servo names, `servo_t`. It allows four different values, `SERVO1`, ... `SERVO4`. 
+
+void setServoRange(servo_t s, int minPulse, int maxPulse):
+    Sets servo pulse operating range. `minPulse` and `maxPulse` give the minimal and maximal pulse duration, in microseconds. These values can be found in documentation for your servo; typically `minPulse` is between 500-1000, and `maxPulse` is between 2000-2500. For example, for Hitec servos the range is 1900-2100 us. 
+
+    `s` should be one of the four values `SERVO1`... `SERVO4`    
+
+
+void setServo(servo_t s, float pos):
+    Sets servo to a given position. `pos` should be between -1.0 and 1.0; value 0.0 corresponds to neutral (middle) position. `s` should be one of the four values `SERVO1`... `SERVO4`. 
+
+void setAllServo(float* pos):
+    Sets all four servos in a single operation. `pos` should be an array of 4 floats: `pos[0]` will be used for SERVO1, `pos[1]` for SERVO2, etc. 
+
+
+
+
+
+
+Motors and Encoders - Basic Usage
 ===============================
-
-def my_function(my_arg, my_other_arg):
-    """A function just for me.
-
-    :param my_arg: The first of my arguments.
-    :param my_other_arg: The second of my arguments.
-
-    :returns: A message (just for me, of course).
-    """
 Encoders
 ========
 
