@@ -32,6 +32,12 @@ The code below shows basic usage of RoverWing library::
     myRover.begin();
   }
 
+Class ``Rover`` is defined in ``RoverWing.h``; this class describes the RoverWing board. To access the RoverWing board, you need to create an object of type ``Rover`` and then initialize it using ``begin()`` function. You can use any name you like; code samples in this user guide use *rovername* placeholder. You can only have one variable of class ``Rover`` in your sketch. 
+
+Since the Feather board communicates with the RoverWing using I2C protocol, you need to run ``Wire.begin()`` before attempting to communicate with the board. It is advised that you use fast mode (400 kHz) I2C; if your board doesn't support it, or you have toruble connecting, comment ``Wire.setClock()`` line to use default speed (100 kHz).
+
+
+To test your setup, open the serial monitor (at 9600 bps) and run ``ConnectionTest`` example (from File->Examples->RoverWing menu). 
 
 
 
