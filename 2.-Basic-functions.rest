@@ -1,14 +1,13 @@
 General functions
 =================
-void rovername.begin():
+boolean rovername.begin():
     Function
 
     :param my_arg: The first of my arguments.
     :param my_other_arg: The second of my arguments.
 
-    :returns: A message (just for me, of course).
-    """
-   Return a line of text input from the user.
+    :returns: True if RoverWing was successfully initialized, false otehrwise.
+
 Voltage sensing
 ===============
 
