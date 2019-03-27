@@ -8,6 +8,17 @@ General functions
 
   **Return value:** True if RoverWing was successfully initialized, false otherwise.
     
+*uint8_t rovername.fwVersionMajor*
+
+   Firmware major version. Note that it is a class member, not a function, so do not use parentheses
+
+*uint8_t rovername.fwVersionMinor*
+   
+    Firmware minor version.
+
+*String rovername.fwVersion()* 
+  
+    Firmware version (major.minor) as a string, e.g. 1.27
 
 Voltage sensing
 ===============
