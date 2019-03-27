@@ -1,6 +1,6 @@
 General functions
 =================
-def my_function(my_arg, my_other_arg):
+rovername.begin():
     """A function just for me.
 
     :param my_arg: The first of my arguments.
