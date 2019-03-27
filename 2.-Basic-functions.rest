@@ -29,8 +29,7 @@ RoverWing has a built in voltage sensing circuit, which  measures the supply vol
 
 In addition, the built-in NeoPixel LED, which normally blinks green to indicate that the firmware is loaded, can be programmed to turn yellow when the supply voltage drops below specified threshold. To set the low voltage threshold, use `setLowVoltage()` function described below. 
 
-*float getVoltage()*
-  
+float getVoltage():
   Returns the RoverWing supply voltage, in volts. 
 
 *void setLowVoltage(float v)*
