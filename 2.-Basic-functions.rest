@@ -10,6 +10,7 @@ Table of contents:
 * `Motors  - Basic Usage`_
 * `Encoders`_
 * `Analog sensors`_
+* `Sonars`_
 * `NeoPixel`_
 
 
