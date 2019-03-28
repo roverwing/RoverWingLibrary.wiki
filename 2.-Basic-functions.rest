@@ -3,8 +3,12 @@ This section describes basic functions provided by RoverWing library. This docum
 All the functions and propertiesdescribed below are part of class `Rover`. Thus, if you named your `Rover` object `myRover`, then to access, say, function `begin()` you should use `myRover.begin()`. Similarly, to access property `fwVersionMajor`, use `myRover.fwVersionMajor`. 
 
 Table of contents:
-* `General functions`_
 
+* `General functions`_
+* `Voltage Sensing`_
+* `Servos`_
+* `Motors  - Basic Usage`_
+* `Encoders`_
 
 General functions
 =================
@@ -20,7 +24,7 @@ uint8_t fwVersionMinor:
 String fwVersion():
     Returns firmware version (major.minor) as a string, e.g. \"1.27\"
 
-Voltage sensing
+Voltage Sensing
 ===============
 RoverWing has a built in voltage sensing circuit, which  measures the supply voltage. You can access the measurement results  using the function below. Measurements are accurate to about 2% (this is determined by the resistors used in the circuit). 
 
