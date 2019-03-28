@@ -2,6 +2,9 @@ This section describes basic functions provided by RoverWing library. This docum
 
 All the functions and propertiesdescribed below are part of class `Rover`. Thus, if you named your `Rover` object `myRover`, then to access, say, function `begin()` you should use `myRover.begin()`. Similarly, to access property `fwVersionMajor`, use `myRover.fwVersionMajor`. 
 
+Table of contents:
+* `General functions`_
+
 
 General functions
 =================
