@@ -53,7 +53,7 @@ void setAllServo(float* pos):
 
 
 
-Motors and Encoders - Basic Usage
+Motors  - Basic Usage
 ===============================
 RoverWing provides connections for two brushed DC motors. In this section, we describe basic functions for controlling the motors; more advanced operations, using closed loop control based on  encoders and IMU, is described in ???
 
@@ -69,6 +69,30 @@ void setAllMotorPwr(float pwr1, float pwr2):
 
 void stopMotors():
     Stop both motors. 
+
+void reverseMotor(motor_t m):
+    Reverses motor direction. After using this function, power sent to the motor, as well as encoder readings (see below) will be multiplied by -1. 
+
+Encoders
+========
+
+RoverWing  supports quadrature encoders for each  motor: if your motor is equipped with an encoder, you can use it to get current motor position (in revolutions) or motor speed. 
+
+Before using encoders, you need to provide some basic info about the motor and encoder. To do that: 
+
+#. create motor configuration data, as object of class `motorconfig_t`, and set appropriate properties
+#. apply the configuration data to the motor(s)
+
+The code example shows an example::
+    motorconfig_t myMotor;
+    myMotor.encoderCPR = 1440;  //encoder counts per revolution of output shaft
+    myMotor.noloadRPM = 240;    //rotation speed, in revolutions per minute (RPM) under no load
+    r.configureMotor(MOTOR1, myMotor);
+    r.configureMotor(MOTOR2, myMotor);
+
+
+
+    
 
 
 
