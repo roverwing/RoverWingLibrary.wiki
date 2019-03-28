@@ -9,6 +9,9 @@ Table of contents:
 * `Servos`_
 * `Motors  - Basic Usage`_
 * `Encoders`_
+* `Analog sensors`_
+* `NeoPixel`_
+
 
 General functions
 =================
