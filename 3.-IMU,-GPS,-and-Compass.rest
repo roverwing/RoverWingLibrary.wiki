@@ -64,7 +64,11 @@ void getGyro():
  
 
 float getYaw():
+    ..
+
 float getPitch():
+    ..
+
 float getRoll():
     These functions return yaw, pitch, and roll angles for the robot. These three angles describe the robot orientation: 
 * yaw is the rotation around the vertical axis (positive angle corresponds to clockwise rotation, i.e. right turns), relative to the staring position of the robot
