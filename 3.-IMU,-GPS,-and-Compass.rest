@@ -1,5 +1,34 @@
+This section describes use of navigation sensors. 
+
 Inertial Motion Unit (IMU)
 ==========================
+RoverWing contains a built-in Inertial Motion Unit (IMU), which is based on `MPU6500 chip from Invensense <https://www.invensense.com/products/motion-tracking/6-axis/mpu-6050/>`_. This chip combines a 3-axis accelerometer and a 3-axis gyro sensor, which provide information about acceleration and rotational speed. RoverWing firmware combines the sensor data to provide information about rover orientation in space, in the form of Yaw, Pitch, and Roll angles. (RoverWing's firmware is based on the `work of Kris Winer <https://github.com/kriswiner/MPU6050/> and uses data fusion algorithm invented by Sebastian Madgwick.)
+
+**Note**: 
+  
+  Current version of RoverWing firmware requires that the RoverWing be mounted horizontally.
+
+Initilaization
+--------------
+
+
+Calibration
+-----------
+Before use, the IMU needs to be calibrated. The calibration process determines and then applies corrections to the raw data; without these corrections, the data returned by the sensor will way off. There are two ways to do this:
+
+#. If you haven't yet calibrated the sensor before (or want to recalibrate it), use the following function:: 
+
+    void IMUcalibrate(int16_t * aOffsets, int16_t * gOffsets);
+
+    This function will take about a second to execute; during this time, the robot must be completely stationary. This function will determine and apply the corrections; it will also save these corrections in arrays `aOffsets` (for accelerometer offsets) and `gOffsets` (for gyro offsets). You can print these values to serial monitor and write them down for future use. Unfortunately, current version of RoverWing doesn't have any persistent storage, so there is no way to save these values to the board memory between resets. 
+
+Output formats
+--------------
+
+Function reference
+------------------
+
+
 
 Compass
 =======
