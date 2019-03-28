@@ -1,6 +1,6 @@
 This section describes basic functions provided by RoverWing library. This documentation assumes that you have connected and initialized the RoverWing as described in  `Installation and Initialization <https://github.com/roverwing/RoverWingLibrary/wiki/1.-Installation-and-initialization>`_ document. 
 
-All the functions and propertiesdescribed below are part of class `Rover`. Thus, if you named your `ROver` object `myRover`, then to access, say, function `begin()` you should use `myRover.begin()`. Similarly, to access property `fwVersionMajor`, use `myRover.fwVersionMajor`. 
+All the functions and propertiesdescribed below are part of class `Rover`. Thus, if you named your `Rover` object `myRover`, then to access, say, function `begin()` you should use `myRover.begin()`. Similarly, to access property `fwVersionMajor`, use `myRover.fwVersionMajor`. 
 
 
 General functions
@@ -9,7 +9,7 @@ boolean begin():
     Initializes the RoverWing. Returns `true` if RoverWing was successfully initialized, `false` otherwise.
     
 uint8_t fwVersionMajor:
-   Firmware major version. Note that it is a class member, not a function, so do not use parentheses: you should
+   Firmware major version. Note that it is a class member, not a function, so do not use parentheses.
 
 uint8_t fwVersionMinor:
     Firmware minor version.
