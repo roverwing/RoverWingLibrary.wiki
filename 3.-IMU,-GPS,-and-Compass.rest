@@ -10,11 +10,28 @@ RoverWing contains a built-in Inertial Motion Unit (IMU), which is based on `MPU
 
 Initilaization
 --------------
+By default, the IMU is inactive. To activate it, use the following function::
+
+   void  IMUbegin();
+
+You can check whether activation was successful by calling::
+
+    bool IMUisActive();
+
+which returns true if the IMU is active. 
+
+To stop IMU (to save computing resources), use:: 
+
+   void IMUend();
+
+
+
+
 
 
 Calibration
 -----------
-Before use, the IMU needs to be calibrated. The calibration process determines and then applies corrections to the raw data; without these corrections, the data returned by the sensor will very inaccurate. There are two ways to do this:
+Before use, the IMU needs to be calibrated. The calibration process determines and then applies corrections to the raw data; without these corrections, the data returned by the sensor will very inaccurate. This is normally done immediately after activation. There are two ways to do this:
 
 #. If you haven't yet calibrated the sensor before (or want to recalibrate it), 
    use the following function:: 
@@ -32,13 +49,34 @@ This function will take about a second to execute; during this time, the robot m
 
     void IMUsetOffsets(int16_t * aOffsets, int16_t * gOffsets);
 
+This function executes almost instantenuosly; to be on the safe side, you might wait 100 ms before readign teh IMU values
 
-
-Output formats
+Reading values
 --------------
+RoverWing allows you to read both the raw data (accelerometer and gyro readings) and computed orientation, using the following functions:
 
-Function reference
-------------------
+void getAccel():
+    Fetches from the RoverWing  raw acceleration data. This data can be accessed using public properties `float ax, ay, az`, which give the acceleration in x-, y-, and z- directions respectively in g. 
+
+void getGyro():
+    Fetches from the RoverWing  raw gyro data. This data can be accessed using public properties `float gx, gy, gz`, which give the angular rotation velocity around  x-, y-, and z- axes respectively,  in degree/s.
+
+ 
+
+float getYaw():
+float getPitch():
+float getRoll():
+    These functions return yaw, pitch, and roll angles for the robot. These three angles describe the robot orientation: 
+* yaw is the rotation around the vertical axis (positive angle corresponds to clockwise rotation, i.e. right turns), relative to the staring position of the robot
+* pitch is the rotation around the horizontal line, running from left to right. Positive pitch angle correposnds to raising the front of the robot and lowering the back 
+* roll is the rotation around the horizontal line running from front to back. Positive roll angle corresponds to lifting the left side of the robot and lowering the right. 
+
+For more information about yaw, pitch, and roll angles, please visit https://en.wikipedia.org/wiki/Aircraft_principal_axes
+
+
+void getOrientationQuat():
+    Gets robot orientation as a quaternion. 
+
 
 
 
