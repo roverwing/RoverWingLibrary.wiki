@@ -100,28 +100,47 @@ void getAllPosition():
     Gets from RoverWing and saves positions of both motors. These positions can be accessed later via property `position` as described below. Using this function instead of `getPosition(MOTOR1); getPosition(MOTOR2)` ensures that both positions are taken at the same moment. 
 
 float position[2]: 
-    Positions of motors, in revolution, fetched by `getAllPositions()` function. `position[0]` holds position of MOTOR1, and `position[1]` holds position of MOTOR2. 
+    Positions of motors, in revolution, fetched by `getAllPosition()` function. `position[0]` holds position of MOTOR1, and `position[1]` holds position of MOTOR2. 
     Note that these values are not updated automatically: you need to call `getAllPosition()` to update them. 
     
+float getSpeed(motor_t m):
+    Returns current speed of motor `m`, in revolutions per minute (RPM). 
 
+void getAllSpeed():
+    Gets from RoverWing and saves speeds  of both motors. These speeds can be accessed later via property `speed` as described below. Using this function instead of `getSpeed(MOTOR1); getSpeed(MOTOR2);` ensures that both speeds are taken at the same moment. 
 
-    float getSpeed(motor_t m);
-    void getAllSpeed();
-    void resetEncoder(motor_t m);
-    void resetAllEncoder();
+float speed[2]: 
+    Speeds of motors, in RPM, fetched by `getAllSpeed()` function. `speed[0]` holds speed of MOTOR1, and `speed[1]` holds speed of MOTOR2. 
+    Note that these values are not updated automatically: you need to call `getAllSpeed()` to update them. 
 
-
-
+void resetEncoder(motor_t m):
+    Resets the encoder for motor `m`.
     
-
-
+void resetAllEncoder():
+    Resets the encoders for both motors. 
 
 Analog sensors
 ==============
+RoverWing provides 6 analog inputs, using 10-bit analog to digital converter. You can access these values using the functions below. 
+
+float getAnalog(uint8_t i):
+    Returns reading of analog input i, in volts. **Note:** index `i` ranges from 1-6, not 0-5!
+
+float getAllAnalog():
+    Gets from RoverWing and saves readings of all 6 analog inputs. These readings can be later accessed using property `analog` below. Using this function is faster than using six different `getAnalog(i)` calls; it also ensures that all readings are taken at the same moment, which is important if you want to compare them. 
+
+float analog[]:
+    Array of analog readings fetched by `getAnalog()` function. `analog[1]` holds the reading of analog input 1 (in volts), etc. Note that these values are not automatically updated: you must call `getAllAnalog()` function to update them. Also, note that you should use indexes starting with 1, not 0. 
+
+**Note**
+
+The values returned by these functions are not raw values: RoverWing uses \"low-pass\" filter. Slightly simplifying, one can say that this filter, instead of returning the results of last reading, returns an average of several last readings. This helps reduce random noise but also introduces a small delay (about 1 ms) in registering changes in analog readings. 
+
+
+
 
 Sonars 
 ======
-
 NeoPixel
 ========
 
