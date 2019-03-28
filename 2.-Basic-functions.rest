@@ -183,14 +183,14 @@ float sonar[3]:
 
 NeoPixel
 ========
-RoverWing allows connecting a strip of \"smart\" LEDs, using WS2812b or SK6812 chips. These LEDs, commonly called \"NeoPixels\", contain small chips which make them individually addressable: you can independently set colors of different LEDs using just one data line. You can read more about them in Adafruit's Uberguide: https://learn.adafruit.com/adafruit-neopixel-uberguide. Note that RoverWing only allows the RGB NeoPixels; RGB**W** NeoPixels, which add white LED to the usual RGB, are not supported. 
+RoverWing allows connecting a strip of \"smart\" LEDs, using WS2812b or SK6812 chips. These LEDs, commonly called \"NeoPixels\", contain small chips which make them individually addressable: you can independently set colors of different LEDs using just one data line. You can read more about them in Adafruit's Uberguide: https://learn.adafruit.com/adafruit-neopixel-uberguide. Note that RoverWing only allows the RGB NeoPixels; RGB **W** NeoPixels, which add white LED to the usual RGB, are not supported. 
 
 
 
-RoverWing allows you to connect a strip of up to 255 NeoPixels. However, the more NeoPixels you connect, the more power they consume, and the longer it takes to update the whole strip, so please check the power requirements specified n RoverWing user guide if you intend to use more than 20-30 NeoPixels. 
+RoverWing allows you to connect a strip of up to 255 NeoPixels. However, the more NeoPixels you connect, the more power they consume, and the longer it takes to update the whole strip, so please check the power requirements specified in RoverWing user guide if you intend to use more than 20-30 NeoPixels. 
 
 
-Note also that RoverWing also contains an internal NeoPixel LED, which normally blinks green to indicate that the firmware is working OK, or  yellow to indicate low supply voltage. This NeoPixel can not be directly controlled by the user (other than setting the low voltage threshold).  
+Note that RoverWing also contains an internal NeoPixel LED, which blinks green to indicate normal operation, or  yellow to indicate low supply voltage. This NeoPixel can not be directly controlled by the user (other than setting the low voltage threshold).  
 
 
 void setPixelCount(uint8_t n):
@@ -207,7 +207,7 @@ void setPixelColor(uint8_t i, uint32_t c):
 void setPixelRGB(uint8_t i, uint8_t R, uint8_t G, uint8_t B):
     Sets color of *i*-th pixel, using three values values for red, blue, and green colors, each ranging 0-255. As before, i starts with 1 and the color change is not applied immediately.
      
-void setPixelHSV(uint8_t i, uint8_t H, uint8_t S, uint8_t V); //pixel color, in hue-saturation-value form
+void setPixelHSV(uint8_t i, uint8_t H, uint8_t S, uint8_t V):
     Sets color of *i*-th pixel, using Hue, Saturation, and Value (see, e.g., https://www.w3schools.com/colors/colors_hsl.asp),  each ranging 0-255. As before, i starts with 1 and the color change is not applied immediately.
 
 void showPixel():
