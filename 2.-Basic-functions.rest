@@ -84,6 +84,7 @@ Before using encoders, you need to provide some basic info about the motor and e
 #. apply the configuration data to the motor(s)
 
 The code example shows an example::
+
     motorconfig_t myMotor;
     myMotor.encoderCPR = 1440;  //encoder counts per revolution of output shaft
     myMotor.noloadRPM = 240;    //rotation speed, in revolutions per minute (RPM) under no load
