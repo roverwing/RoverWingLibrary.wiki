@@ -160,7 +160,7 @@ At startup, no sonars are active; to activate some of the sonars, you need to ca
 RoverWing provides a data type for sonar names, `sonar_t`. It allows three  different values, `SONAR1`, `SONAR2`, `SONAR3`. 
 
 
-As with the analog sensors, sonar readings are passed through a low-pass filter, to smooth out random noise. 
+As with the analog inputs, sonar readings are passed through a low-pass filter, to smooth out random noise. 
 
 
 void activateSonars(uint8_t bitmask, int maxDistance=6000):
@@ -183,5 +183,33 @@ float sonar[3]:
 
 NeoPixel
 ========
+RoverWing allows connecting a strip of \"smart\" LEDs, using WS2812b or SK ??. These LEDs, commonly called \"NeoPixels\", contain small chips which make them individually addressable: you can independently set colors of different LEDs using just one data line. 
+
+RoverWing allows you to connect a strip of up to 255 NeoPixels. However, the more NeoPixels you connect, the more power they consume, and the longer it takes to update the whole strip, so please check the power requirements specified n RoverWing user guide if you intend to use more than 20-30 NeoPixels. 
+
+
+Note also that RoverWing also contains an internal NeoPixel LED, which normally blinks green to indicate that the firmware is working OK, or  yellow to indicate low supply voltage. This NeoPixel can not be directly controlled by the user (other than setting the low voltage threshold).  
+
+
+void setPixelCount(uint8_t n):
+    Sets the number of NeoPixels connected to the RoverWing (up to 255)
+
+void setPixelBrightness(uint8_t b):
+    Sets brightness for all NeoPixels (including the internal one). Brightness can range from 0-255; usually,  brightness of 32 (1/8 of maximum) is bright enough 
+
+void setPixelColor(uint8_t i, uint32_t c):
+    Sets color of *i*-th pixel. `c` should be a color in the usual hexadecimal notation: `c=0xRRGGBB` (see, e.g., https://www.w3schools.com/colors/colors_hexadecimal.asp). Note that index `i` ranges from 1-255, not from 0. 
+
+    This color is not applied immediately: see description of `showPixel` command below. 
+
+void setPixelRGB(uint8_t i, uint8_t R, uint8_t G, uint8_t B):
+    Sets color of *i*-th pixel, using three values values for red, blue, and green colors, each ranging 0-255. As before, i starts with 1 and the color change is not applied immediately.
+     
+void setPixelHSV(uint8_t i, uint8_t H, uint8_t S, uint8_t V); //pixel color, in hue-saturation-value form
+    Sets color of *i*-th pixel, using Hue, Saturation, and Value (see, e.g., https://www.w3schools.com/colors/colors_hsl.asp),  each ranging 0-255. As before, i starts with 1 and the color change is not applied immediately.
+
+void showPixel():
+   After setting individual pixel colors using any combination of functions above, call this function to apply all changes at once. 
+ 
 
 
