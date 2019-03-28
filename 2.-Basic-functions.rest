@@ -199,16 +199,21 @@ void setPixelCount(uint8_t n):
 void setPixelBrightness(uint8_t b):
     Sets brightness for all NeoPixels (including the internal one). Brightness can range from 0-255; usually,  brightness of 32 (1/8 of maximum) is bright enough 
 
-void setPixelColor(uint8_t i, uint32_t c):
-    Sets color of *i*-th pixel. `c` should be a color in the usual hexadecimal notation: `c=0xRRGGBB` (see, e.g., https://www.w3schools.com/colors/colors_hexadecimal.asp). Note that index `i` ranges from 1-255, not from 0. 
+void setPixelRGB(uint8_t i, uint8_t R, uint8_t G, uint8_t B):
+    Sets color of *i*-th pixel, using three values for red, blue, and green colors, each ranging 0-255. Note that index `i` ranges from 1-255, not from 0. 
 
     This color is not applied immediately: see description of `showPixel` command below. 
 
-void setPixelRGB(uint8_t i, uint8_t R, uint8_t G, uint8_t B):
-    Sets color of *i*-th pixel, using three values values for red, blue, and green colors, each ranging 0-255. As before, i starts with 1 and the color change is not applied immediately.
+void setPixelColor(uint8_t i, uint32_t c):
+    Sets color of *i*-th pixel. `c` should be a color in the usual hexadecimal notation: `c=0xRRGGBB` (see, e.g., https://www.w3schools.com/colors/colors_hexadecimal.asp). As before, i starts with 1 and the color change is not applied immediately.
+
+    You can also use one of the named values for color: `RED`, `GREEN`, `BLUE`, `WHITE`, `YELLOW`, `OFF`. 
+
+
+
      
 void setPixelHSV(uint8_t i, uint8_t H, uint8_t S, uint8_t V):
-    Sets color of *i*-th pixel, using Hue, Saturation, and Value (see, e.g., https://www.w3schools.com/colors/colors_hsl.asp),  each ranging 0-255. As before, i starts with 1 and the color change is not applied immediately.
+    Sets color of *i*-th pixel, using Hue, Saturation, and Value (see, e.g., https://www.w3schools.com/colors/colors_hsl.asp),  each ranging 0-255. As before, *i* starts with 1 and the color change is not applied immediately.
 
 void showPixel():
    After setting individual pixel colors using any combination of functions above, call this function to apply all changes at once. 
