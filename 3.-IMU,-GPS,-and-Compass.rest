@@ -38,7 +38,7 @@ Before use, the IMU needs to be calibrated. The calibration process determines a
 
       void IMUcalibrate(int16_t * aOffsets, int16_t * gOffsets);
 
-This function will take about a second to execute; during this time, the robot must be completely stationary. This function will determine and apply the corrections; it will also save these corrections in arrays `aOffsets` (for accelerometer offsets) and `gOffsets` (for gyro offsets). You can print these values to serial monitor and write them down for future use. Unfortunately, current version of RoverWing doesn't have any persistent storage, so there is no way to save these values to the board memory between resets. 
+   This function will take about a second to execute; during this time, the robot must be completely stationary. This function will determine and apply the corrections; it will also save these corrections in arrays `aOffsets` (for accelerometer offsets) and `gOffsets` (for gyro offsets). You can print these values to serial monitor and write them down for future use. Unfortunately, current version of RoverWing doesn't have any persistent storage, so there is no way to save these values to the board memory between resets. 
 
 #. If you had previously  calibrated the sensor and have recorded the calibration offsets, you do not need to repeat the calibration process - you can just apply the previously found values. To do  that, enter the offset values in your sketch:: 
   
