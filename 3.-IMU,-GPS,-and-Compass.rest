@@ -42,33 +42,31 @@ Before use, the IMU needs to be calibrated. The calibration process determines a
 
 #. If you had previously  calibrated the sensor and have recorded the calibration offsets, you do not need to repeat the calibration process - you can just apply the previously found values. To do  that, enter the offset values in your sketch:: 
   
-    int16_t aOffsets[]={0,0,0};
-    int16_t gOffsets[]={0,0,0};
+     int16_t aOffsets[]={0,0,0};
+     int16_t gOffsets[]={0,0,0};
     
-(replacing zeros with actual values) and then use this function::
+   (replacing zeros with actual values) and then use this function::
 
-    void IMUsetOffsets(int16_t * aOffsets, int16_t * gOffsets);
+     void IMUsetOffsets(int16_t * aOffsets, int16_t * gOffsets);
 
-This function executes almost instantenuosly; to be on the safe side, you might wait 100 ms before readign teh IMU values
+   This function executes almost instantaneously; to be on the safe side, you might wait 100 ms before reading the IMU values.
 
 Reading values
 --------------
 RoverWing allows you to read both the raw data (accelerometer and gyro readings) and computed orientation, using the following functions:
 
 void getAccel():
-    Fetches from the RoverWing  raw acceleration data. This data can be accessed using public properties `float ax, ay, az`, which give the acceleration in x-, y-, and z- directions respectively in g. 
+    Fetches from the RoverWing  raw acceleration data. This data can be accessed using public properties `ax, ay, az`, which give the acceleration in x-, y-, and z- directions respectively in g as floats.
 
 void getGyro():
-    Fetches from the RoverWing  raw gyro data. This data can be accessed using public properties `float gx, gy, gz`, which give the angular rotation velocity around  x-, y-, and z- axes respectively,  in degree/s.
+    Fetches from the RoverWing  raw gyro data. This data can be accessed using public properties `gx, gy, gz`, which give the angular rotation velocity around  x-, y-, and z- axes respectively,  in degree/s (as floats).
 
  
 
 float getYaw():
     ..
-
 float getPitch():
     ..
-
 float getRoll():
     These functions return yaw, pitch, and roll angles for the robot. These three angles describe the robot orientation: 
 * yaw is the rotation around the vertical axis (positive angle corresponds to clockwise rotation, i.e. right turns), relative to the staring position of the robot
