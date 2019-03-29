@@ -70,14 +70,18 @@ float getPitch():
 float getRoll():
     These functions return yaw, pitch, and roll angles for the robot. These three angles describe the robot orientation: 
 * yaw is the rotation around the vertical axis (positive angle corresponds to clockwise rotation, i.e. right turns), relative to the staring position of the robot
-* pitch is the rotation around the horizontal line, running from left to right. Positive pitch angle correposnds to raising the front of the robot and lowering the back 
-* roll is the rotation around the horizontal line running from front to back. Positive roll angle corresponds to lifting the left side of the robot and lowering the right. 
+* pitch is the rotation around the horizontal line, running from left to right. Positive pitch angle corresponds to raising the front of the robot and lowering the back 
+* roll is the rotation around the horizontal line running from front to back. Positive roll angle corresponds to raising the left side of the robot and lowering the right. 
 
 For more information about yaw, pitch, and roll angles, please visit https://en.wikipedia.org/wiki/Aircraft_principal_axes
 
 
 void getOrientationQuat():
-    Gets robot orientation as a quaternion. 
+    Gets robot orientation as a unit quaternion (see https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation). T he result can be accessed using public property `float quat[4]`, which contains the four components of the quaternion:: 
+
+       q=quat[0]+i*quat[1]+j*quat[2]+k*quat[3]
+ 
+
 
 
 
