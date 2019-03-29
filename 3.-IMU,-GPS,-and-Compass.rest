@@ -1,5 +1,10 @@
 This section describes use of navigation sensors. 
 
+* `Inertial Motion Unit (IMU)`_
+* `Compass`_
+* `GPS`_
+
+
 Inertial Motion Unit (IMU)
 ==========================
 RoverWing contains a built-in Inertial Motion Unit (IMU), which is based on `MPU6500 chip from Invensense <https://www.invensense.com/products/motion-tracking/6-axis/mpu-6050/>`_. This chip combines a 3-axis accelerometer and a 3-axis gyro sensor, which provide information about acceleration and rotational speed. RoverWing firmware combines the sensor data to provide information about rover orientation in space, in the form of Yaw, Pitch, and Roll angles. (RoverWing's firmware is based on the `work of Kris Winer <https://github.com/kriswiner/MPU6050/>`_ and uses data fusion algorithm invented by Sebastian Madgwick.)
