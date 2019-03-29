@@ -145,14 +145,14 @@ float analog[]:
 
 **Note**
 
-The values returned by these functions are not raw values: RoverWing uses \"low-pass\" filter. Slightly simplifying, one can say that this filter, instead of returning the results of last reading, returns an average of several last readings. This helps reduce random noise but also introduces a small delay (about 1 ms) in registering changes in analog readings. 
+  The values returned by these functions are not raw values: RoverWing uses \"low-pass\" filter. Slightly simplifying, one can say that this filter, instead of returning the results of last reading, returns an average of several last readings. This helps reduce random noise but also introduces a small delay (about 1 ms) in registering changes in analog readings. 
 
 
 
 
 Sonars 
 ======
-RoverWing supports up to three HC-SR04 ultrasonic sensors (sonars). The firmware operates the sonars in continuous mode, cycling all active sonars: after one sonar receives an echo, the distance is to the object is computed and saved and the next available sonar is triggered  and sends a sound ping. This process repeats until `stopSonars()` command is received. 
+RoverWing supports up to three HC-SR04 ultrasonic sensors (sonars). These inexpensive sensors are available from a variety of sources, for example  `Sparkfun <https://www.sparkfun.com/products/13959>`_ and `Amazon <https://www.amazon.com/s?k=hc-sr04>`_. The firmware operates the sonars in continuous mode, cycling all active sonars: after one sonar receives an echo, the distance is to the object is computed and saved and the next available sonar is triggered  and sends a sound ping. This process repeats until `stopSonars()` command is received. 
 
 
 At startup, no sonars are active; to activate some of the sonars, you need to call `activateSonars()` function. 
