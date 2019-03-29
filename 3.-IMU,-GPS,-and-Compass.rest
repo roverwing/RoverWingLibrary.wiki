@@ -88,7 +88,49 @@ void getOrientationQuat():
 
 Compass
 =======
+void magBegin():
+
+void magEnd();
+
+void magStartCalibration():
+
+void magSetCalData(int16_t  offsets[3], float matrix[3][3]):
+
+void magGetOffsets(int16_t offsets[3]):
+
+uint8_t magStatus():
+
+void setDeclination(float d):
+
+float getHeading():
+
+void getMagData(int16_t  m[3]):
+
 
 
 GPS
 ===
+    void GPSbegin();        //start GPS
+    void GPSend();
+    uint8_t GPSstatus();   //get current GPS status from the wing
+    void getGPSlocation(); //get current GPS location
+    void saveGPSlocation(location_t & l); //save current GPS location to l
+    double latitude() const {return (double)location.latitude*LOC_SCALE;} //latitude, as a double
+    double longitude() const {return (double)location.longitude*LOC_SCALE;}//longitude, as double
+    int32_t latitudeL() const {return location.latitude;}   //latitude as an int, in untis of 10^{-7} deg
+    int32_t longitudeL() const {return location.longitude;} //longitude as an int, in untis of 10^{-7} deg
+    uint32_t GPStimestamp() const {return location.timestamp;}
+    float  distanceTo(const location_t & l );  //distance form currrent location to l, in meters
+    float  bearingTo(const location_t & l );   //bearing from current position to l, in degrees relative to true north
+
+
+
+struct location_t {
+  int32_t latitude; //latitude, in units of 10^{-7} degree
+  int32_t longitude;
+  uint32_t timestamp; //in ms, as reported by millis()
+};
+
+
+
+
