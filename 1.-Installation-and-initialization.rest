@@ -4,7 +4,8 @@ This guide assumes that you have a Feather board plugged into the RoverWing, and
 
 To upload your programs, connect the Feather board to your computer by a USB cable. 
 
-.. warning:: Do not use the USB port on the RoverWing to upload your program. 
+**Warning:** 
+   Do not use the USB port on the RoverWing to upload your program. 
    This port should only be used for updating the firmware on the RoverWing.
    
 Library Installation 
