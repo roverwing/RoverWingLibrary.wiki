@@ -61,10 +61,10 @@ Reading values
 RoverWing allows you to read both the raw data (accelerometer and gyro readings) and computed orientation, using the following functions:
 
 void getAccel():
-    Fetches from the RoverWing  raw acceleration data. This data can be accessed using public properties `ax, ay, az`, which give the acceleration in x-, y-, and z- directions respectively in g as floats.
+    Fetches from the RoverWing  raw acceleration data. This data can be accessed using member variables  `ax, ay, az`, which give the acceleration in x-, y-, and z- directions respectively in g as floats.
 
 void getGyro():
-    Fetches from the RoverWing  raw gyro data. This data can be accessed using public properties `gx, gy, gz`, which give the angular rotation velocity around  x-, y-, and z- axes respectively,  in degree/s (as floats).
+    Fetches from the RoverWing  raw gyro data. This data can be accessed using member variables  `gx, gy, gz`, which give the angular rotation velocity around  x-, y-, and z- axes respectively,  in degree/s (as floats).
 
  
 
@@ -82,7 +82,7 @@ For more information about yaw, pitch, and roll angles, please visit https://en.
 
 
 void getOrientationQuat():
-    Gets robot orientation as a unit quaternion (see https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation). T he result can be accessed using public property `float quat[4]`, which contains the four components of the quaternion:: 
+    Gets robot orientation as a unit quaternion (see https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation). T he result can be accessed using member variable `float quat[4]`, which contains the four components of the quaternion:: 
 
        q=quat[0]+i*quat[1]+j*quat[2]+k*quat[3]
  
@@ -93,9 +93,25 @@ void getOrientationQuat():
 
 Compass
 =======
-void magBegin():
 
-void magEnd();
+RoverWing provides a connector for attaching a combined GPS and a compass (magnetometer) sensor.  If you have such a sensor connected, you can activate it and use to determine absolute orientation using the functions below. 
+
+Initialization
+--------------
+void magBegin():
+    Activate the compass (magnetometer) sensor.
+
+void magEnd():
+    Stop the compass sensor.
+
+uint8_t magStatus():
+    Returns the status of the compass sensor. You can compare it with one of predefined  values:
+    * `MAG_OFF`: magnetometer is inactive or absent
+    * `MAG_OK`: magnetometer is active
+    * `MAG_CALIBRATING`: magnetometer calibration in progress
+
+Calibration
+----------- 
 
 void magStartCalibration():
 
@@ -103,7 +119,6 @@ void magSetCalData(int16_t  offsets[3], float matrix[3][3]):
 
 void magGetOffsets(int16_t offsets[3]):
 
-uint8_t magStatus():
 
 void setDeclination(float d):
 
@@ -115,26 +130,39 @@ void getMagData(int16_t  m[3]):
 
 GPS
 ===
-    void GPSbegin();        //start GPS
-    void GPSend();
-    uint8_t GPSstatus();   //get current GPS status from the wing
-    void getGPSlocation(); //get current GPS location
-    void saveGPSlocation(location_t & l); //save current GPS location to l
-    double latitude() const {return (double)location.latitude*LOC_SCALE;} //latitude, as a double
-    double longitude() const {return (double)location.longitude*LOC_SCALE;}//longitude, as double
-    int32_t latitudeL() const {return location.latitude;}   //latitude as an int, in untis of 10^{-7} deg
-    int32_t longitudeL() const {return location.longitude;} //longitude as an int, in untis of 10^{-7} deg
-    uint32_t GPStimestamp() const {return location.timestamp;}
-    float  distanceTo(const location_t & l );  //distance form currrent location to l, in meters
-    float  bearingTo(const location_t & l );   //bearing from current position to l, in degrees relative to true north
 
+Initialization
+--------------
+void GPSbegin();        //start GPS
+void GPSend();
+uint8_t GPSstatus();   //get current GPS status from the wing
 
+Usage
+-----
+void getGPSlocation():
+double latitude():
+double longitude():
+int32_t latitudeL():
+int32_t longitudeL():
+uint32_t GPStimestamp():
 
+Location data
+-------------
 struct location_t {
   int32_t latitude; //latitude, in units of 10^{-7} degree
   int32_t longitude;
   uint32_t timestamp; //in ms, as reported by millis()
 };
+
+
+void saveGPSlocation(location_t & l):
+
+
+float  distanceTo(const location_t & l ):
+
+float  bearingTo(const location_t & l ):
+
+
 
 
 
