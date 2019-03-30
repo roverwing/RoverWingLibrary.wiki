@@ -1,6 +1,6 @@
 This section describes basic functions provided by RoverWing library. This documentation assumes that you have connected and initialized the RoverWing as described in  `Installation and Initialization <https://github.com/roverwing/RoverWingLibrary/wiki/1.-Installation-and-initialization>`_ document. 
 
-All the functions and propertiesdescribed below are part of class `Rover`. Thus, if you named your `Rover` object `myRover`, then to access, say, function `begin()` you should use `myRover.begin()`. Similarly, to access class member variable `fwVersionMajor`, use `myRover.fwVersionMajor`. 
+All the functions and member variables  described below are part of class `Rover`. Thus, if you named your `Rover` object `myRover`, then to access, say, function `begin()` you should use `myRover.begin()`. Similarly, to access class member variable `fwVersionMajor`, use `myRover.fwVersionMajor`. 
 
 Table of contents:
 
@@ -164,7 +164,7 @@ As with the analog inputs, sonar readings are passed through a low-pass filter, 
 
 
 void activateSonars(uint8_t bitmask, int maxDistance=6000):
-    Activates sonars. Bitmask describes which sonars should be activated (bit 0 for SONAR1, bit1 for SONAR2, etc). The easiest way is to use predefined values `SONAR1`, `SONAR2`, `SONAR3` which can be added together to form any combination. For example, to activate sonars 1 and 3, use `activateSonars(SONAR1+SONAR3). 
+    Activates sonars. Bitmask describes which sonars should be activated (bit 0 for SONAR1, bit1 for SONAR2, etc). The easiest way is to use predefined values `SONAR1`, `SONAR2`, `SONAR3` which  are defined in such a  way that calling `activateSonars(SONAR1)` activates SONAR1. Moreover, they can be added together to form any combination: for example, to activate sonars 1 and 3, use `activateSonars(SONAR1+SONAR3)`. 
 
     Optional parameter `maxDistance` specifies maximal distance to an object in mm and is used to determine the timeout time: if no echo is received in the time required for the sound to reach object at this distance and return back, then we stop waiting for echo and return distance `maxDistance`. 
 
