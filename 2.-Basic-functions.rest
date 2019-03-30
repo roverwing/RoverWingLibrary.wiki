@@ -164,7 +164,7 @@ As with the analog inputs, sonar readings are passed through a low-pass filter, 
 
 
 void activateSonars(uint8_t bitmask, int maxDistance=6000):
-    Activates sonars. Bitmask describes which sonars should be activated; it is easiest to use predefined values `SONAR1_ACT`, `SONAR2_ACT`, `SONAR3_ACT` which can be added together to form any combination. For example, to activate sonars 1 and 3, use `activateSonars(SONAR1_ACT+SONAR3_ACT). 
+    Activates sonars. Bitmask describes which sonars should be activated (bit 0 for SONAR1, bit1 for SONAR2, etc). The easiest way is to use predefined values `SONAR1`, `SONAR2`, `SONAR3` which can be added together to form any combination. For example, to activate sonars 1 and 3, use `activateSonars(SONAR1+SONAR3). 
 
     Optional parameter `maxDistance` specifies maximal distance to an object in mm and is used to determine the timeout time: if no echo is received in the time required for the sound to reach object at this distance and return back, then we stop waiting for echo and return distance `maxDistance`. 
 
