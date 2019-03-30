@@ -106,9 +106,9 @@ void magEnd():
 
 uint8_t magStatus():
     Returns the status of the compass sensor. You can compare it with one of predefined  values:
-    * `MAG_OFF`: magnetometer is inactive or absent
-    * `MAG_OK`: magnetometer is active
-    * `MAG_CALIBRATING`: magnetometer calibration in progress
+*. `MAG_OFF`: magnetometer is inactive or absent
+*. `MAG_OK`: magnetometer is active
+*. `MAG_CALIBRATING`: magnetometer calibration in progress
 
 Calibration
 ----------- 
