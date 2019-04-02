@@ -127,7 +127,7 @@ As with the IMU, the compass sensor needs to be calibrated before use. You have 
     * `MAG_OFF` - magnetometer is inactive
     * `MAG_CALIBRATING` - calibration is in progress
     * `MAG_OK` - magnetometer is ready for use
-    After the calibration has completed, you can get the calibration data and save it or print to serial monitor for future use. Currently, the calibration process only determines one kind of calibration data, the magnetometer offsets, an array of three integer values. To get these values, use 
+   After the calibration has completed, you can get the calibration data and save it or print to serial monitor for future use. Currently, the calibration process only determines one kind of calibration data, the magnetometer offsets, an array of three integer values. To get these values, use 
     void magGetOffsets(int16_t offsets[3]):
 
 
