@@ -122,7 +122,7 @@ As with the IMU, the compass sensor needs to be calibrated before use. You have 
 
 #. If you have not calibrated the sensor, or want to recalibrate it, you can run the calibration by using the function
    `void magStartCalibration()`. Calling this function starts the calibration process. It takes about 20 seconds, during which time you need to move the robot in a figure 8 pattern in 3d (not just rotating around vertical axis!). Make sure that the USB cable used to connect the feather board to the computer is long enough. 
-    To check when the calibration process is complete, use function `magStatus`. It returns an integer, which can be compared to one of predetermined values:
+   To check when the calibration process is complete, use function `magStatus`. It returns an integer, which can be compared to one of predetermined values:
     * `MAG_OFF` - magentometer is inactive
     * `MAG_CALIBRATING` - calibration is in progress
     * `MAG_OK` - magnetometer is ready for use
