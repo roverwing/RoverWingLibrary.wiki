@@ -120,13 +120,16 @@ Calibration
 ----------- 
 As with the IMU, the compass sensor needs to be calibrated before use. You have two options:
 
-#. If you have nit calibrated the sensor, or want to recalibrate it, you can run the calibration by using these functions
-  void magStartCalibration():
-    Starts the calibration process. It takes about 20 seconds, during which time you need to move the robot in a figure 8 pattern in 3d (not just rotating around vertical axis). Make sure that the USB cable used to connect the feather board to the computer is long enough.
+#. If you have not calibrated the sensor, or want to recalibrate it, you can run the calibration by using the function
+   `void magStartCalibration()`. Calling this function starts the calibration process. It takes about 20 seconds, during which time you need to move the robot in a figure 8 pattern in 3d (not just rotating around vertical axis!). Make sure that the USB cable used to connect the feather board to the computer is long enough. 
+    To check when the calibration process is complete, use function `magStatus`. It returns an integer, which can be compared to one of predetermined values:
+    * `MAG_OFF` - magentometer is inactive
+    * `MAG_CALIBRATING` - calibration is in progress
+    * `MAG_OK` - magnetometer is ready for use
+    After the calibration has completed, you can get the calibration data and save it or print to serial monitor for future use. Currently, the calibration process only determines one kind of calibaration data, the magentometer offsets, an array of three integer values. To get these values, use 
+    void magGetOffsets(int16_t offsets[3]):
 
-To check when the calibration process is complete, use 
 
-void magGetOffsets(int16_t offsets[3]):
 
 
 #. If you had run the calibration before and have recorded the computed  calibration data, you can skip the calibration, instead suing the recorded values. TO do so, use 
