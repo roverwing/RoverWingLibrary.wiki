@@ -142,8 +142,9 @@ As with the IMU, the compass sensor needs to be calibrated before use. You have 
 
 Magnetic declination
 --------------------
-By itself, the compass sensor can only determine robot headign relative to magnetic north, which does not coincide with the true geographic north. If you need heading relative to true north, you need apply correction, known as *magnetic declination*. This correction depends on your geographic location; you can look it up here: https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml#declination
-Once you have found the magnetic declination, you can apply by using this function:
+By itself, the compass sensor can only determine robot heading relative to magnetic north, which does not coincide with the true geographic north. If you need heading relative to true north, you need apply correction known as *magnetic declination*. This correction depends on your geographic location.  To learn more about it or find the magnetic declination for your location, you can visit, for example, http://www.magnetic-declination.com/what-is-magnetic-declination.php. 
+
+
 
 **void setDeclination(float d):**
   
