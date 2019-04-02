@@ -96,8 +96,14 @@ Compass
 
 RoverWing provides a connector for attaching a combined GPS and a compass (magnetometer) sensor.  If you have such a sensor connected, you can activate it and use to determine absolute orientation using the functions below. 
 
+**Note**: 
+
+  Most GPS/compass combination sensors used for drones provide power to the sensor via the GPS connector. 
+  Thus, you need to connect both GPS and compass connector, even if you only intend to use the compass.
+
 Initialization
 --------------
+To activate/deactivate the compass sensor, use the following functions:
 void magBegin():
     Activate the compass (magnetometer) sensor.
 
@@ -112,19 +118,42 @@ uint8_t magStatus():
 
 Calibration
 ----------- 
+As with the IMU, the compass sensor needs to be calibrated before use. You have two options:
 
-void magStartCalibration():
+#. If you have nit calibrated the sensor, or want to recalibrate it, you can run the calibration by using these functions
+  void magStartCalibration():
+    Starts the calibration process. It takes about 20 seconds, during which time you need to move the robot in a figure 8 pattern in 3d (not just rotating around vertical axis). Make sure that the USB cable used to connect the feather board to the computer is long enough.
 
-void magSetCalData(int16_t  offsets[3], float matrix[3][3]):
+To check when the calibration process is complete, use 
 
 void magGetOffsets(int16_t offsets[3]):
 
 
-void setDeclination(float d):
+#. If you had run the calibration before and have recorded the computed  calibration data, you can skip the calibration, instead suing the recorded values. TO do so, use 
+  void magSetCalData(int16_t  offsets[3], float matrix[3][3]):
+
+
+Magnetic declination
+--------------------
+By itself, the compass sensor can only determine robot headign relative to magnetic north, which does not coincide with the true geographic north. If you need heading relative to true north, you need apply correction, known as *magnetic declination*. This correction depends on your geographic location; you can look it up here: https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml#declination
+Once you have found the magnetic declination, you can apply by using this function:
+
+**void setDeclination(float d):**
+  
+which applies the declination: after that, the heading value returned by `getHeading` will be relative to true north. 
+     
+
+
+Reading compass data
+--------------------
+Once the compass has been calibrated, you can get the the readings by using the functions below.
+
 
 float getHeading():
+    Returns current robot heading in degrees. Heading is zero when the robot is pointing north (true north if you have set the declination, magnetic north otherwise); positive values correspond to robot pointing east, negoative, robot pointing west. The returned value is between -180 and 180.
 
 void getMagData(int16_t  m[3]):
+    Fetches and saves to array `m` the raw magnetometer readings, i.e., the x-, y-, and z- components of the magnetic field, in units of 0.93 milligauss. Note that these values are not affected by the magnetic declination.
 
 
 
@@ -133,9 +162,19 @@ GPS
 
 Initialization
 --------------
-void GPSbegin();        //start GPS
-void GPSend();
-uint8_t GPSstatus();   //get current GPS status from the wing
+void GPSbegin():
+    Start the GPS. Note that after starting, it can take the sensor a while to get GPS location fix: the time ranges from several seconds if the sensor had recently been used in a nearby location to several minutes if the sensor has been moved to a completely new location. 
+
+void GPSend():
+    Stops the GPS sensor.
+
+uint8_t GPSstatus()
+     Gets current GPS status. Possibel values are
+     * `GPS_OFF`: GPS is inactive 
+     * `GPS_OK`: GPS is active and has  a valid location fix 
+     * `GPS_WAITING`: GPS is active, but is waiting to receive a location fix. The sensor switches to this status if it hasn't received a valid GPS signal for more than 3 seconds. 
+
+  
 
 Usage
 -----
