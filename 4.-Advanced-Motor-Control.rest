@@ -105,10 +105,11 @@ void stop():
 bool driveInProgress():
     Returns `true` if a drive operation is currently in progress. This function can be used to detect when the robot has completed a drive operation initiated by `startFOrward(power, distance)` or `startTurn(power, angle)`, as illustrated in the following example::
 
-      r.startForward(0.5, 800);
+      r.startForward(0.5, 800);//start motion at 50% power for 80 cm
       delay(10); 
       while (r.driveInProgress()){
         //do something else, e.g. check for commands received via bluetooth
         delay(10);
       }
+      //motion forward has completed!
 
