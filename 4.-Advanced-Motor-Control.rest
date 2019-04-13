@@ -2,7 +2,7 @@ Closed Loop Motor Control
 =========================
 If your motors are equipped with encoders, you can use encoder feedback to control motor speed. RoverWing firmware does it using  so-called PID (Proportional-Integral-Differential) algorithm; you can read more on PID `here <https://en.wikipedia.org/wiki/PID_controller>`_. 
 
-Before using the closed loop  speed control, you need to provide basic information about the motor and encoder. At the very minimum, you need to set, for each motor, the motor maximal RPM and number of encoder counts per revolution of motor output shaft:
+Before using the closed loop  speed control, you need to provide basic information about the motor and encoder. At the very minimum, you need to set, for each motor, the motor maximal RPM and number of encoder counts per revolution of motor output shaft::
 
     motorconfig_t myMotor;
     myMotor.encoderCPR=1440; 
