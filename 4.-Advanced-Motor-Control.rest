@@ -99,4 +99,16 @@ void turn(float power, float degrees):
 void startTurn(float power, float degrees):
     Non-blocking version of `turn()`. This function starts the robot motion and immediately returns; the robot continues turning until it has turned by the specified angle or receives another drive command. You can use function `driveInProgress()` described below to test whether the robot has completed the motion.
 
-    
+void stop():
+    Stops the robot, ending any drive operation currently in process. Note that this function stops the robot immediately, without any ramping down of the speed. 
+
+bool driveInProgress():
+    Returns `true` if a drive operation is currently in progress. This function can be used to detect when the robot has completed a drive operation initiated by `startFOrward(power, distance)` or `startTurn(power, angle)`, as illustrated in the following example::
+
+      r.startForward(0.5, 800);
+      delay(10); 
+      while (r.driveInProgress()){
+        //do something else, e.g. check for commands received via bluetooth
+        delay(10);
+      }
+
