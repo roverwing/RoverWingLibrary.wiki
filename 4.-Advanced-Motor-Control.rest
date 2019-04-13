@@ -27,8 +27,9 @@ RoverWing provides commands for higher level drive operations: instead of contro
 
 Tank drive configuration
 ------------------------
-Before using the functions below, you must:
+Before using the tank drive commands,  you must:
 
+* initialize and calibrate the IMU (the drive uses IMU to control movement)
 * configure each motor using `configureMotor` function, as described above
 * configure the drivetrain, as shown in the example below::
 
@@ -69,4 +70,28 @@ setDriveRampTime(int t):
     This parameter controls the speed of this ramping up process. Namely, calling `setDriveTime(t)` sets the ramping up time to go from 0 to maximal power to be t milliseconds. For example, `setDriveTime(1000)` sets the ramp up time to be 1 second. 
     Note that this sets the time to go from 0 to maximal power; if you are setting the robot power to be less than  maximal, then the ramp up time will be proportionally decreased. For example, if you used `setDriveTime(1000)` and then used the command `startForward(0.5)` to start the robot moving at 50\% power (see below), then the ramp up time would be 0.5 sec. 
 
+Using tank drive
+----------------
+After configuring the tank drive as described in the previous section, you can use the following commands.
 
+
+void goForward(float power, int32_t distance)::
+    Go forward at given power (between 0 and 1.0) for given distance (in mm). This function requires encoders (this is the only way to measure distance) but  uses the IMU (not encoders) to maintain robot direction.
+This function is blocking: it does not return until the robot has completed the movement. If this is not acceptable (for example, because  for a long period interferes with other parts of your program such as WiFi communication), use `startForward(power,distance)` function below. 
+
+void startForward(float power, int32_t distance)::
+    Non-blocking version of `goForward()`. This function starts the robot motion and immediately returns; the robot continues driving straight until it reaches the specified distance. You can use function `driveInProgress()` described below to test whether the robot has completed the motion.
+
+void startForward(float power)::
+    Starts the robot motion forward, at given power between 0 and 1.0. The function returns immediately;  the robot will continue driving straight until it receives another drive commands such as `stop()`. This function does not require encoders. 
+
+
+void startForward(float power, int32_t distance); // power between 0..1.0, disatnce in mm
+    //backward motion
+    void startBackward(float power);//between  0..1.0
+    void startBackward(float power, int32_t distance);//power between  0..1.0
+    void goBackward(float power, int32_t distance);   //distance in mm
+    //turns
+    void startTurn(float power, float degrees);
+    void turn(float power, float degrees); //power between 0..1.0
+    
