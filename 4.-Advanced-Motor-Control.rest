@@ -28,8 +28,10 @@ RoverWing provides commands for higher level drive operations: instead of contro
 Tank drive configuration
 ------------------------
 Before using the functions below, you must:
+
 * configure each motor using `configureMotor` function, as described above
-* configure the drivetrain, as shown in the example below
+* configure the drivetrain, as shown in the example below::
+
     driveconfig_t drivetrain; 
     drivetrain.leftMotor=MOTOR1;
     drivetrain.rightMotor=MOTOR2;
