@@ -138,16 +138,18 @@ As with the IMU, the compass sensor needs to be calibrated before use. You have 
 #. If you had run the calibration before and have recorded the computed  calibration data, you can skip the calibration, instead using the recorded values. To do that, use 
 
   void magSetCalData(int16_t  offsets[3], float matrix[3][3]):
+    ..
 
 
 Magnetic declination
 --------------------
 By itself, the compass sensor can only determine robot heading relative to magnetic north, which does not coincide with the true geographic north. If you need heading relative to true north, you need apply correction known as *magnetic declination*. This correction depends on your geographic location.  To learn more about it or find the magnetic declination for your location, you can visit, for example, http://www.magnetic-declination.com/what-is-magnetic-declination.php. 
 
+To set magnetic declination, use the function below
 
+void setDeclination(float d):
+  ..
 
-**void setDeclination(float d):**
-  
 which applies the declination: after that, the heading value returned by `getHeading` will be relative to true north. 
      
 
@@ -186,28 +188,46 @@ uint8_t GPSstatus()
 
 Usage
 -----
+AFter the gPS has been initialized and received location fix, you can use the following functions to access the GPS coordinates. 
+
 void getGPSlocation():
+    Gets from RoverWing and saves the latest GPS location data, which can later be accessed using functions below. 
+
 double latitude():
+    ..
 double longitude():
+    Return the robot  latitude and longitude in degrees.  Note that these coordinates refer to the location fetched at last call of `getGPSlocation()`.
+ 
 int32_t latitudeL():
+    ..
 int32_t longitudeL():
+    Return longitude and latitude of the robot, in units of 10^{-7} degree (about 10 cm). 
+
 uint32_t GPStimestamp():
+    Returns time when the last GPS location fix was received, in milliseconds since reboot.
 
 Location data
 -------------
-struct location_t {
-  int32_t latitude; //latitude, in units of 10^{-7} degree
-  int32_t longitude;
-  uint32_t timestamp; //in ms, as reported by millis()
-};
+RoverWing library provides a type for storing GPS location and timestamp. It is defined in `RoverWing.h` as follows: 
+
+
+    struct location_t {
+      int32_t latitude; //latitude, in units of 10^{-7} degree
+      int32_t longitude;
+      uint32_t timestamp; //in ms, as reported by millis()
+    };
+
+The functions below provide some tools for working with location data:
 
 
 void saveGPSlocation(location_t & l):
-
+    Saves current robot location to variable `l`.
 
 float  distanceTo(const location_t & l ):
+    Returns distance from current robot location to location `l`, in meters. **Note:** this function uses flat map model. The results are accurate enough for distances up to 10 km, but if you want to find the distance between your robot and Mount Everest, you need to write your own code. 
 
 float  bearingTo(const location_t & l ):
+    Returns bearing from current robot location to `l`. The bearing is measured in degrees and ranges from -180 to 180, with  North being 0. As with `distanceTo` function this fucntion shoudl only be used when the distance between locations under 10 km. 
 
 
 
