@@ -36,7 +36,7 @@ To stop IMU (to save computing resources), use::
 
 Calibration
 -----------
-Before use, the IMU needs to be calibrated. The calibration process determines and then applies corrections to the raw data; without these corrections, the data returned by the sensor will very inaccurate. This is normally done immediately after activation. There are two ways to do this:
+Before use, the IMU needs to be calibrated. The calibration process determines and then applies corrections to the raw data; without these corrections, the data returned by the sensor is very inaccurate. This is normally done immediately after activation. There are two ways to do this:
 
 #. If you haven't yet calibrated the sensor before (or want to recalibrate it), 
    use the following function:: 
@@ -74,7 +74,7 @@ float getPitch():
     ..
 float getRoll():
     These functions return yaw, pitch, and roll angles for the robot. These three angles describe the robot orientation: 
-* yaw is the rotation around the vertical axis (positive angle corresponds to clockwise rotation, i.e. right turns), relative to the staring position of the robot
+* yaw is the rotation around the vertical axis (positive angle corresponds to clockwise rotation, i.e. right turns), relative to the starting position of the robot
 * pitch is the rotation around the horizontal line, running from left to right. Positive pitch angle corresponds to raising the front of the robot and lowering the back 
 * roll is the rotation around the horizontal line running from front to back. Positive roll angle corresponds to raising the left side of the robot and lowering the right. 
 
@@ -113,8 +113,8 @@ void magEnd():
 uint8_t magStatus():
     Returns the status of the compass sensor. You can compare it with one of predefined  values:
 * `MAG_OFF`: magnetometer is inactive or absent
-*  `MAG_OK`: magnetometer is active
-*  `MAG_CALIBRATING`: magnetometer calibration in progress
+* `MAG_OK`: magnetometer is active
+* `MAG_CALIBRATING`: magnetometer calibration in progress
 
 Calibration
 ----------- 
@@ -128,27 +128,27 @@ As with the IMU, the compass sensor needs to be calibrated before use. You have 
     * `MAG_OFF` - magnetometer is inactive
     * `MAG_CALIBRATING` - calibration is in progress
     * `MAG_OK` - magnetometer is ready for use
-   After the calibration has completed, you can get the calibration data and save it or print to serial monitor for future use. Currently, the calibration process only determines one kind of calibration data, the magnetometer offsets, an array of three integer values. To get these values, use
+   After the calibration has completed, you can get the calibration data and save it or print to serial monitor for future use. Currently, the calibration process only determines one kind of calibration data, the magnetometer offsets, an array of three integer values. To get these values, use::
  
     void magGetOffsets(int16_t offsets[3]):
 
 
 
 
-#. If you had run the calibration before and have recorded the computed  calibration data, you can skip the calibration, instead using the recorded values. To do that, use 
+#. If you had run the calibration before and have recorded the computed  calibration data, you can skip the calibration, instead using the recorded values. To do that, use::
 
-  void magSetCalData(int16_t  offsets[3], float matrix[3][3]):
-    ..
+  void magSetCalData(int16_t  offsets[3], float matrix[3][3])
+    
 
 
 Magnetic declination
 --------------------
 By itself, the compass sensor can only determine robot heading relative to magnetic north, which does not coincide with the true geographic north. If you need heading relative to true north, you need apply correction known as *magnetic declination*. This correction depends on your geographic location.  To learn more about it or find the magnetic declination for your location, you can visit, for example, http://www.magnetic-declination.com/what-is-magnetic-declination.php. 
 
-To set magnetic declination, use the function below
+To set magnetic declination, use the function below::
 
-void setDeclination(float d):
-  ..
+   void setDeclination(float d):
+  
 
 which applies the declination: after that, the heading value returned by `getHeading` will be relative to true north. 
      
