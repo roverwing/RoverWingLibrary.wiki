@@ -208,7 +208,7 @@ uint32_t GPStimestamp():
 
 Location data
 -------------
-RoverWing library provides a type for storing GPS location and timestamp. It is defined in `RoverWing.h` as follows: 
+RoverWing library provides a type for storing GPS location and timestamp. It is defined in `RoverWing.h` as follows::
 
 
     struct location_t {
@@ -227,7 +227,7 @@ float  distanceTo(const location_t & l ):
     Returns distance from current robot location to location `l`, in meters. **Note:** this function uses flat map model. The results are accurate enough for distances up to 10 km, but if you want to find the distance between your robot and Mount Everest, you need to write your own code. 
 
 float  bearingTo(const location_t & l ):
-    Returns bearing from current robot location to `l`. The bearing is measured in degrees and ranges from -180 to 180, with  North being 0. As with `distanceTo` function this fucntion shoudl only be used when the distance between locations under 10 km. 
+    Returns bearing from current robot location to `l`. The bearing is measured in degrees and ranges from -180 to 180, with  North being 0. As with `distanceTo()` function this function shoudl only be used when the distance between locations is under 10 km. 
 
 
 
