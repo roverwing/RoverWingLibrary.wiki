@@ -177,10 +177,10 @@ void GPSend():
     Stops the GPS sensor.
 
 uint8_t GPSstatus()
-     Gets current GPS status. Possibel values are
-     * `GPS_OFF`: GPS is inactive 
-     * `GPS_OK`: GPS is active and has  a valid location fix 
-     * `GPS_WAITING`: GPS is active, but is waiting to receive a location fix. The sensor switches to this status if it hasn't received a valid GPS signal for more than 3 seconds. 
+     Gets current GPS status. Possible values are
+* `GPS_OFF`: GPS is inactive 
+* `GPS_OK`: GPS is active and has  a valid location fix 
+* `GPS_WAITING`: GPS is active, but is waiting to receive a location fix. The sensor switches to this status if it hasn't received a valid GPS signal for more than 3 seconds. 
 
   
 
