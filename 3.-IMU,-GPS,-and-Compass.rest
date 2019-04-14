@@ -103,7 +103,8 @@ RoverWing provides a connector for attaching a combined GPS and a compass (magne
 
 Initialization
 --------------
-To activate/deactivate the compass sensor, use the following functions:
+To activate/deactivate the compass sensor, use the following functions.
+
 void magBegin():
     Activate the compass (magnetometer) sensor.
 
