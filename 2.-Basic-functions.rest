@@ -62,7 +62,7 @@ void setAllServo(float* pos):
 
 Motors  - Basic Usage
 ===============================
-RoverWing provides connections for two brushed DC motors. In this section, we describe basic functions for controlling the motors; more advanced operations, using closed loop control based on  encoders and IMU, is described in ???
+RoverWing provides connections for two brushed DC motors. In this section, we describe basic functions for controlling the motors; more advanced operations, using closed loop control based on  encoders and IMU, is described in `Advanced Motor Control  <https://github.com/roverwing/RoverWingLibrary/wiki/4.-Advanced-Motor-Control>`_ section
 
 RoverWing provides a data type for motor names, `motor_t`. It allows just two  different values, `MOTOR1` and . `MOTOR2`. 
 
