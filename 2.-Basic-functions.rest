@@ -59,6 +59,7 @@ void setServo(servo_t s, float pos):
 void setAllServo(float* pos):
     Sets all four servos in a single operation. `pos` should be an array of 4 floats: `pos[0]` will be used for SERVO1, `pos[1]` for SERVO2, etc. 
 
+RoverWing library includes an example sketch `MotorsAndServosBasic`, which illustrates the use of these functions. 
 
 Motors  - Basic Usage
 ===============================
@@ -79,6 +80,8 @@ void stopMotors():
 
 void reverseMotor(motor_t m):
     Reverses motor direction. After using this function, power sent to the motor, as well as encoder readings (see below) will be multiplied by -1. 
+
+RoverWing library includes an example sketch `MotorsAndServosBasic`, which illustrates the use of these functions.
 
 Encoders
 ========
