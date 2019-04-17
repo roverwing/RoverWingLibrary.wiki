@@ -1,6 +1,6 @@
 Hardware
 ========
-This guide assumes that you have a Feather board plugged into the RoverWing, and have powered the RoverWing using a 7-12 V power supply as described in `RoverWing user guide `https://github.com/roverwing/RoverWingHardware`_ (note that RoverWing can not be powered through the USB port). It also assumes that you have connected all peripherals you intend to use (motors, servos, sonars,...) to RoverWing board.
+This guide assumes that you have a Feather board plugged into the RoverWing, and have powered the RoverWing using a 7-12 V power supply as described in `RoverWing user guide <https://github.com/roverwing/RoverWingHardware>`_ (note that RoverWing can not be powered through the USB port). It also assumes that you have connected all peripherals you intend to use (motors, servos, sonars,...) to RoverWing board.
 
 To upload your programs, connect the Feather board to your computer by a USB cable. 
 
